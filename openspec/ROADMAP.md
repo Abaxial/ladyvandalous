@@ -20,7 +20,7 @@ This roadmap prioritizes:
 
 ### A1. Project Scaffolding
 **Capability:** `project-setup`
-**Status:** pending
+**Status:** done
 **Why first:** Can't build a house without laying the foundation!
 **What:**
 - FastAPI project structure with proper directory layout
