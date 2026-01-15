@@ -64,7 +64,7 @@ This roadmap prioritizes:
 
 ### A4. Frontend Shell
 **Capability:** `frontend-shell`
-**Status:** pending
+**Status:** done
 **Why first:** Need a canvas to paint on.
 **What:**
 - Next.js App Router structure
@@ -83,23 +83,26 @@ This roadmap prioritizes:
 
 ### B1. Product Catalog
 **Capability:** `product-catalog`
-**Status:** pending
+**Status:** done
 **Depends on:** A2, A3, A4
 **What:**
-- Product listing API with filtering/sorting
-- Product detail API
-- Category browsing
-- Product grid component (responsive, beautiful)
-- Product detail page with image gallery
-- Search functionality
+- Product listing with pagination (up to 24 products per page)
+- Product filtering by category, price range, and availability
+- Product sorting by price, name, newest, and popularity
+- Product search with name and description matching
+- Product detail page with image gallery and stock status
+- Category navigation with breadcrumbs
 
-**Joy factor:** Smooth hover animations, satisfying filter clicks, products that "pop" on hover.
+**Joy factor:**** 
+- Satisfying "pop" animation when adding items
+- Cart icon does a little wiggle
+- Encouraging messages: "Great choice!" "Almost there!"
 
 ---
 
 ### B2. Shopping Cart
 **Capability:** `shopping-cart`
-**Status:** pending
+**Status:** done
 **Depends on:** A2, A3, A4
 **What:**
 - Cart state management (React Context + localStorage for guests)
@@ -117,7 +120,7 @@ This roadmap prioritizes:
 
 ### B3. User Authentication
 **Capability:** `user-auth`
-**Status:** pending
+**Status:** done
 **Depends on:** A2, A3, A4
 **What:**
 - Email/password registration
@@ -211,7 +214,7 @@ This roadmap prioritizes:
 
 ### D2. CMS Features
 **Capability:** `content-management`
-**Status:** pending
+**Status:** review
 **Depends on:** A4
 **What:**
 - Homepage hero section (editable)

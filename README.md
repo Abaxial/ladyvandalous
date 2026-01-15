@@ -1,4 +1,4 @@
-# Storefront
+# Lady Vandalous
 
 A joyful e-commerce shopping experience built with FastAPI, Next.js, and PostgreSQL.
 
@@ -38,6 +38,44 @@ Copy `.env.example` to `.env` and configure values.
 - **Backend:** FastAPI, SQLAlchemy, PostgreSQL
 - **Frontend:** Next.js, TypeScript, Tailwind CSS
 - **Database:** PostgreSQL (via Docker)
+
+## Implemented Features
+
+### Frontend Shell (`frontend-shell`)
+A complete Next.js application shell with:
+- App Router structure with route groups for auth and shop
+- Theme provider with dark mode support
+- Auth provider for user authentication state
+- Cart provider for shopping cart management
+- Beautiful Tailwind CSS styling with custom components
+- Responsive layout with header, footer, and navigation
+
+### Product Catalog (`product-catalog`)
+Full product browsing experience:
+- Product listing with pagination (up to 24 products per page)
+- Filter by category, price range, and availability
+- Sort by price, name, newest, and popularity
+- Full-text search across product names and descriptions
+- Product detail page with image gallery and stock status
+- Category navigation with breadcrumbs
+
+### Shopping Cart (`shopping-cart`)
+Complete cart functionality:
+- Session-based cart for guest users
+- Persistent cart for authenticated users
+- Cart merging when guest users log in
+- Add/remove/update item quantities
+- Cart drawer/sidebar component
+- Real-time cart icon with item count badge
+
+### User Authentication (`user-auth`)
+Full authentication system:
+- Email/password registration with password strength checking
+- Login/logout with JWT access and refresh tokens
+- Secure password hashing with bcrypt
+- Protected routes and API endpoints
+- Token refresh mechanism
+- Rate limiting on auth endpoints
 
 ## API Foundation
 

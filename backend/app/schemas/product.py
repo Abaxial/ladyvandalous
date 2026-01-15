@@ -55,3 +55,7 @@ class ProductListResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class CategoryResponse(CategoryBase):
+    pass

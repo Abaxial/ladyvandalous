@@ -2,11 +2,14 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+from fastapi.testclient import TestClient
 
 from app.core.database import Base
 from app.models import (
     Category, Product, User, Order, OrderItem, Cart, CartItem, OrderStatus
 )
+from main import app
+from app.core.database import get_db
 
 
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
@@ -71,3 +74,23 @@ def test_user(db_session):
     db_session.commit()
     db_session.refresh(user)
     return user
+
+
+def override_get_db():
+    session = TestingSessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
+
+
+app.dependency_overrides[get_db] = override_get_db
+
+
+@pytest.fixture(scope="function")
+def client():
+    Base.metadata.create_all(bind=engine)
+    try:
+        yield TestClient(app)
+    finally:
+        Base.metadata.drop_all(bind=engine)

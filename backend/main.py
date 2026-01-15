@@ -11,7 +11,7 @@ from app.core.exceptions import (
     validation_exception_handler,
     general_exception_handler,
 )
-from app.routers import health, products, cart, orders, users, auth
+from app.routers import health, products, cart, orders, users, auth, content
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -40,6 +40,7 @@ app.include_router(products.router, prefix=settings.API_V1_STR)
 app.include_router(cart.router, prefix=settings.API_V1_STR)
 app.include_router(orders.router, prefix=settings.API_V1_STR)
 app.include_router(users.router, prefix=settings.API_V1_STR)
+app.include_router(content.router, prefix=settings.API_V1_STR)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
     DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/ladyvandalous")
     CORS_ORIGINS: list[str] = ["http://localhost:3000"]
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
 
 
 settings = Settings()
