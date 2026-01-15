@@ -39,6 +39,16 @@ Copy `.env.example` to `.env` and configure values.
 - **Frontend:** Next.js, TypeScript, Tailwind CSS
 - **Database:** PostgreSQL (via Docker)
 
+## API Foundation
+
+The backend includes a complete FastAPI foundation with:
+
+- **Modular Router Structure** - Organized endpoints for products, cart, orders, users, and auth
+- **Pydantic Schemas** - Request/response validation with email validation, password strength checks, and positive price validation
+- **Error Handling** - Consistent error responses with friendly messages and machine-readable error codes
+- **CORS Configuration** - Ready for frontend connections with proper credentials support
+- **OpenAPI Documentation** - Auto-generated Swagger UI at `/docs` and ReDoc at `/redoc`
+
 ## Database Models
 
 The backend includes complete SQLAlchemy models for the storefront:

@@ -49,7 +49,7 @@ This roadmap prioritizes:
 
 ### A3. API Foundation
 **Capability:** `api-core`
-**Status:** review
+**Status:** done
 **Why first:** Frontend needs something to talk to.
 **What:**
 - FastAPI router structure
