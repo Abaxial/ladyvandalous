@@ -77,6 +77,14 @@ Full authentication system:
 - Token refresh mechanism
 - Rate limiting on auth endpoints
 
+### Content Management (`content-management`)
+CMS capabilities for managing site content:
+- **Hero Section** - Editable homepage hero with headline, subheadline, CTA button, and background image
+- **About Page** - Editable about page content with publish tracking
+- **FAQ System** - Categorized FAQs with sorting, publishing controls, and management APIs
+- Scheduled publishing support for hero content
+- Version tracking with created_at/updated_at timestamps
+
 ## API Foundation
 
 The backend includes a complete FastAPI foundation with:

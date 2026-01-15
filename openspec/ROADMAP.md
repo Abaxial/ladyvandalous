@@ -214,13 +214,14 @@ This roadmap prioritizes:
 
 ### D2. CMS Features
 **Capability:** `content-management`
-**Status:** review
+**Status:** done
 **Depends on:** A4
 **What:**
-- Homepage hero section (editable)
-- About page content
-- FAQ/Help pages
-- Basic WYSIWYG or Markdown editing
+- Homepage hero section (editable headline, subheadline, CTA, background image)
+- About page content management with publish tracking
+- FAQ system with categories, sorting, and publishing controls
+- Scheduled publishing for hero content
+- Admin APIs for all content types
 
 **Joy factor:**
 - Live preview while editing
