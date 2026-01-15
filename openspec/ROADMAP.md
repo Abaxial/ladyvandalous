@@ -83,7 +83,7 @@ This roadmap prioritizes:
 
 ### B1. Product Catalog
 **Capability:** `product-catalog`
-**Status:** done
+**Status:** tested
 **Depends on:** A2, A3, A4
 **What:**
 - Product listing with pagination (up to 24 products per page)

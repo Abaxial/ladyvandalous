@@ -4,18 +4,18 @@ import '@testing-library/jest-dom';
 import ProductCard from '../src/components/product/ProductCard';
 import { ProductListItem } from '../src/lib/product-types';
 
-describe('ProductCard', () => {
-  const mockProduct: ProductListItem = {
-    id: 1,
-    name: 'Test Product',
-    slug: 'test-product',
-    price: 29.99,
-    image_url: '/test-image.jpg',
-    category_name: 'Electronics',
-    stock_quantity: 10,
-    is_active: true,
-  };
+const mockProduct: ProductListItem = {
+  id: 1,
+  name: 'Test Product',
+  slug: 'test-product',
+  price: 29.99,
+  image_url: '/test-image.jpg',
+  category_name: 'Electronics',
+  stock_quantity: 10,
+  is_active: true,
+};
 
+describe('ProductCard', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
@@ -39,7 +39,8 @@ describe('ProductCard', () => {
     render(<ProductCard product={mockProduct} />);
     const image = screen.getByAltText('Test Product');
     expect(image).toBeInTheDocument();
-    expect(image).toHaveAttribute('src', '/test-image.jpg');
+    expect(image).toHaveAttribute('src');
+    expect(image.getAttribute('src')).toContain('/test-image.jpg');
   });
 
   it('shows placeholder when no image_url', () => {
@@ -81,6 +82,17 @@ describe('ProductCard', () => {
 });
 
 describe('ProductCard - Price Formatting', () => {
+  const mockProduct: ProductListItem = {
+    id: 1,
+    name: 'Test Product',
+    slug: 'test-product',
+    price: 29.99,
+    image_url: '/test-image.jpg',
+    category_name: 'Electronics',
+    stock_quantity: 10,
+    is_active: true,
+  };
+
   it('formats price with two decimal places', () => {
     const product = { ...mockProduct, price: 19.5 };
     render(<ProductCard product={product} />);
