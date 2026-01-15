@@ -53,6 +53,15 @@ from app.schemas.content import (
     FAQUpdate,
     FAQResponse,
 )
+from app.schemas.wishlist import (
+    WishlistItemBase,
+    WishlistItemCreate,
+    WishlistItemResponse,
+    WishlistResponse,
+    AddToWishlistResponse,
+    WishlistShareResponse,
+    PublicWishlistResponse,
+)
 
 __all__ = [
     "MessageResponse",
@@ -100,4 +109,11 @@ __all__ = [
     "FAQCreate",
     "FAQUpdate",
     "FAQResponse",
+    "WishlistItemBase",
+    "WishlistItemCreate",
+    "WishlistItemResponse",
+    "WishlistResponse",
+    "AddToWishlistResponse",
+    "WishlistShareResponse",
+    "PublicWishlistResponse",
 ]

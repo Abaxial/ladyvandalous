@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sqlalchemy.orm import Session
 from app.core.database import engine, Base
 from app.models import Category, Product, User
-import bcrypt
+from app.core.security import hash_password
+import os
 
 
 def seed_categories(db: Session) -> dict:
@@ -165,29 +166,52 @@ def seed_products(db: Session, categories: dict):
 def seed_demo_user(db: Session):
     existing = db.query(User).filter(User.email == "demo@example.com").first()
     if not existing:
-        hashed = bcrypt.hashpw("demodemo".encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
         user = User(
             email="demo@example.com",
-            hashed_password=hashed,
+            hashed_password=hash_password("demodemo"),
+            first_name="Demo",
             is_active=True,
         )
         db.add(user)
         db.commit()
 
 
+def seed_admin_user(db: Session):
+    existing = db.query(User).filter(User.email == "admin@ladyvandalous.com").first()
+    if not existing:
+        user = User(
+            email="admin@ladyvandalous.com",
+            hashed_password=hash_password("admin123"),
+            first_name="Admin",
+            is_active=True,
+            is_superuser=True,
+        )
+        db.add(user)
+        db.commit()
+
+
 def main():
+    print(f"Database URL: {os.getenv('DATABASE_URL', 'default')}")
     print("Creating database tables...")
+    
+    # Import all models to ensure they're registered
+    from app.models import Category, Product, User
     Base.metadata.create_all(bind=engine)
     
     print("Seeding database...")
-    with Session(engine) as db:
+    db = Session(engine)
+    try:
         print("  Seeding categories...")
         categories = seed_categories(db)
         print("  Seeding products...")
         seed_products(db, categories)
         print("  Seeding demo user...")
         seed_demo_user(db)
+        print("  Seeding admin user...")
+        seed_admin_user(db)
         print("  Done!")
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":

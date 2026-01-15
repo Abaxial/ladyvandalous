@@ -32,6 +32,7 @@ from app.schemas.auth import (
     UserResponseWithName,
     TokenWithNameResponse,
     AuthMessageResponse,
+    PasswordStrengthRequest,
     PasswordStrengthResponse,
 )
 from app.core.config import settings
@@ -110,11 +111,11 @@ async def register(user_data: UserCreateExtended, db: Session = Depends(get_db))
         data={"sub": str(user.id)},
         expires_delta=access_token_expires
     )
-    refresh_token = create_refresh_token(data={"sub": str(user.id)})
-    create_refresh_token_db(db, user.id, device_info=None)
+    refresh_token_record = create_refresh_token_db(db, user.id, device_info=None)
 
     return TokenWithNameResponse(
         access_token=access_token,
+        refresh_token=refresh_token_record.token,
         token_type="bearer",
         user=UserResponseWithName(
             id=user.id,
@@ -159,13 +160,13 @@ async def login(request: LoginRequest, db: Session = Depends(get_db)):
         data={"sub": str(user.id)},
         expires_delta=access_token_expires
     )
-    refresh_token = create_refresh_token(data={"sub": str(user.id)})
-    create_refresh_token_db(db, user.id, device_info=None)
+    refresh_token_record = create_refresh_token_db(db, user.id, device_info=None)
 
     first_name = user.first_name or user.email.split("@")[0]
 
     return TokenWithNameResponse(
         access_token=access_token,
+        refresh_token=refresh_token_record.token,
         token_type="bearer",
         user=UserResponseWithName(
             id=user.id,
@@ -260,8 +261,8 @@ async def get_me(current_user: User = Depends(get_current_user)):
 
 
 @router.post("/password-strength", response_model=PasswordStrengthResponse)
-async def check_password(password: str):
-    return check_password_strength(password)
+async def check_password(request: PasswordStrengthRequest):
+    return check_password_strength(request.password)
 
 
 @router.get("/verify", response_model=UserResponseWithName)

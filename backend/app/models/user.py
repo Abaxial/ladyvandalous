@@ -19,4 +19,5 @@ class User(Base):
 
     orders = relationship("Order", back_populates="user")
     carts = relationship("Cart", back_populates="user")
+    wishlist = relationship("Wishlist", back_populates="user", uselist=False, cascade="all, delete-orphan")
     refresh_tokens = relationship("RefreshToken", back_populates="user", cascade="all, delete-orphan")

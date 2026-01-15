@@ -142,7 +142,7 @@ This roadmap prioritizes:
 
 ### C1. Stripe Integration (do first in Group C)
 **Capability:** `stripe-integration`
-**Status:** pending
+**Status:** done
 **Depends on:** B2
 **What:**
 - Stripe SDK configuration
@@ -157,7 +157,7 @@ This roadmap prioritizes:
 
 ### C2. Checkout Flow (after C1)
 **Capability:** `checkout`
-**Status:** pending
+**Status:** done
 **Depends on:** C1, B2, B3 (optional - guest checkout OK)
 **What:**
 - Checkout page with order summary
@@ -270,7 +270,7 @@ This roadmap prioritizes:
 
 ### E1. Wishlist
 **Capability:** `wishlist`
-**Status:** pending
+**Status:** review
 **Depends on:** B1, B3
 **What:**
 - Save products for later
@@ -321,7 +321,7 @@ This roadmap prioritizes:
 
 ### E4. Search & Discovery
 **Capability:** `search-discovery`
-**Status:** pending
+**Status:** review
 **Depends on:** B1
 **What:**
 - Full-text search with typo tolerance

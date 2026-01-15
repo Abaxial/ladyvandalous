@@ -44,6 +44,7 @@ class UserResponseWithName(BaseModel):
 
 class TokenWithNameResponse(BaseModel):
     access_token: str
+    refresh_token: str
     token_type: str = "bearer"
     user: UserResponseWithName
 
@@ -53,6 +54,10 @@ class UserCreateExtended(BaseModel):
     password: str = Field(..., min_length=8)
     first_name: Optional[str] = None
     last_name: Optional[str] = None
+
+
+class PasswordStrengthRequest(BaseModel):
+    password: str
 
 
 class PasswordStrengthResponse(BaseModel):

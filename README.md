@@ -33,6 +33,34 @@ npm run dev
 
 Copy `.env.example` to `.env` and configure values.
 
+### Stripe Setup (for Checkout)
+
+To enable payment processing:
+
+1. Create a free [Stripe account](https://stripe.com)
+2. Get your test API keys from the [Stripe Dashboard](https://dashboard.stripe.com/test/apikeys)
+3. Add them to your `.env` file:
+   ```
+   STRIPE_SECRET_KEY=sk_test_your_test_secret_key
+   STRIPE_PUBLISHABLE_KEY=pk_test_your_test_publishable_key
+   ```
+4. For webhook testing locally, install [Stripe CLI](https://stripe.com/docs/stripe-cli):
+   ```bash
+   stripe listen --forward-to localhost:8000/api/v1/webhooks/stripe
+   ```
+   This will give you a webhook signing secret to add to `.env`:
+   ```
+   STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+   ```
+5. Update frontend `.env.local` with the publishable key:
+   ```
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_your_test_publishable_key
+   ```
+
+Test with [Stripe test cards](https://stripe.com/docs/testing):
+- Success: `4242 4242 4242 4242`
+- Decline: `4000 0000 0000 0002`
+
 ## Tech Stack
 
 - **Backend:** FastAPI, SQLAlchemy, PostgreSQL
@@ -84,6 +112,24 @@ CMS capabilities for managing site content:
 - **FAQ System** - Categorized FAQs with sorting, publishing controls, and management APIs
 - Scheduled publishing support for hero content
 - Version tracking with created_at/updated_at timestamps
+
+### Stripe Integration (`stripe-integration`)
+Secure payment processing with Stripe:
+- **Payment Intent API** - Server-side payment intent creation with amount verification
+- **Stripe Elements** - Frontend card form using official Stripe components
+- **Webhook Handling** - Cryptographic signature verification for payment events
+- **Security** - Never trusts client-provided amounts; always calculated server-side
+- **PCI Compliance** - Sensitive card data never touches our servers
+
+### Checkout Flow (`checkout`)
+Complete checkout experience:
+- **Multi-step Flow** - Shipping address → Payment → Confirmation
+- **Order Creation** - Automatic order generation after successful payment
+- **Stock Management** - Real-time stock verification and updates
+- **Guest Checkout** - No login required for purchases
+- **Email Confirmation** - Order confirmation emails (when email service configured)
+- **Payment Verification** - Server-side verification of Stripe payment status
+- **Progress Indicators** - Visual celebration of checkout progress
 
 ## API Foundation
 

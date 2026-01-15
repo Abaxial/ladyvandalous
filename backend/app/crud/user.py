@@ -18,6 +18,8 @@ def create_user(db: Session, email: str, password: str, first_name: Optional[str
     db_user = User(
         email=email,
         hashed_password=hashed_password,
+        first_name=first_name,
+        last_name=last_name,
     )
     db.add(db_user)
     db.commit()
