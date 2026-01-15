@@ -39,6 +39,24 @@ Copy `.env.example` to `.env` and configure values.
 - **Frontend:** Next.js, TypeScript, Tailwind CSS
 - **Database:** PostgreSQL (via Docker)
 
+## Database Models
+
+The backend includes complete SQLAlchemy models for the storefront:
+
+- **Category** - Product categories with slugs and descriptions
+- **Product** - Products with pricing, stock, images, and category links
+- **User** - User accounts with secure password hashing
+- **Order/OrderItem** - Order management with status tracking (pending, paid, shipped, delivered, cancelled)
+- **Cart/CartItem** - Shopping cart with support for both guest (session-based) and authenticated users
+
+Run migrations with Alembic and seed the database with whimsical sample products:
+
+```bash
+cd backend
+alembic upgrade head
+python scripts/seed_data.py
+```
+
 ---
 
 Built with joy.

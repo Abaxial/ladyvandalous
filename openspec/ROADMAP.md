@@ -35,7 +35,7 @@ This roadmap prioritizes:
 
 ### A2. Database Schema & Models
 **Capability:** `data-models`
-**Status:** pending
+**Status:** done
 **Why first:** Everything else needs somewhere to live.
 **What:**
 - SQLAlchemy models for: Product, Category, User, Order, OrderItem, Cart, CartItem
@@ -49,7 +49,7 @@ This roadmap prioritizes:
 
 ### A3. API Foundation
 **Capability:** `api-core`
-**Status:** pending
+**Status:** review
 **Why first:** Frontend needs something to talk to.
 **What:**
 - FastAPI router structure
